@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Arun Joseph Sabu | AI Advertising &amp; AI Video Creation | AJS AI School</title>
+  <meta name="description" content="AI advertisements, AI video creation and AI training by Arun Joseph Sabu — AJS AI School.">
+  <meta name="theme-color" content="#050505">
+  <meta property="og:title" content="Arun Joseph Sabu | AJS AI School">
+  <meta property="og:description" content="AI advertisements, AI video creation and AI training.">
+  <meta property="og:image" content="assets/hero/lift-last.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Person", "name": "Arun Joseph Sabu", "email": "mailto:arunjosephsabu1@gmail.com", "telephone": "+918921839804",
+        "jobTitle": "AI Advertising & AI Video Creator", "sameAs": ["https://www.instagram.com/ajs_aischool/"] },
+      { "@type": "EducationalOrganization", "name": "AJS AI School", "founder": "Arun Joseph Sabu",
+        "sameAs": ["https://www.instagram.com/ajs_aischool/"] }
+    ]
+  }
+  </script>
+</head>
+<body class="is-loading">
+
+  <!-- 3D world (behind everything) -->
+  <canvas id="webgl" aria-hidden="true"></canvas>
+  <!-- green pixel hover layer -->
+  <canvas id="pixels" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <img class="preloader__mark" id="preloaderMark" alt="">
+    <div class="preloader__count"><span id="preloaderCount">0</span>%</div>
+  </div>
+
+  <!-- cursor -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <div class="cursor__dot"></div>
+    <div class="cursor__ring"><span class="cursor__label" id="cursorLabel"></span></div>
+  </div>
+
+  <!-- navigation -->
+  <header class="nav glass" id="nav">
+    <a href="#home" class="nav__logo" data-cursor="TOP" aria-label="AJS AI School — home"><img id="navLogo" alt="AJS AI School logo"></a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#academy">Academy</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="icon-btn" id="navInsta" target="_blank" rel="noopener" aria-label="Instagram" data-cursor="INSTAGRAM"></a>
+      <a class="pill pill--lime magnetic" id="navWhats" target="_blank" rel="noopener" data-cursor="WHATSAPP">WhatsApp</a>
+      <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav>
+      <a href="#work">Work</a><a href="#academy">Academy</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+
+  <!-- scroll progress -->
+  <div class="progress" aria-hidden="true">
+    <div class="progress__track"><div class="progress__bar" id="progressBar"></div></div>
+    <div class="progress__dots" id="progressDots"></div>
+  </div>
+
+  <!-- floating buttons -->
+  <div class="float" id="floatBtns">
+    <a class="float__btn float__btn--insta glass" id="floatInsta" target="_blank" rel="noopener" aria-label="Instagram" data-cursor="INSTAGRAM"></a>
+    <a class="float__btn float__btn--whats" id="floatWhats" target="_blank" rel="noopener" aria-label="WhatsApp" data-cursor="WHATSAPP"></a>
+  </div>
+
+  <main id="smooth">
+
+    <!-- 1. HERO -->
+    <section class="hero" id="home" data-section="Home">
+      <div class="hero__pin">
+        <div class="hero__frame" id="heroFrame">
+          <video id="heroVideo" muted playsinline preload="auto"></video>
+          <div class="hero__shade"></div>
+          <div class="hero__ring" id="heroRing"></div>
+        </div>
+        <div class="hero__text" id="heroText">
+          <p class="label" id="heroLabel"></p>
+          <h1 class="hero__line" id="heroLine"></h1>
+        </div>
+        <button class="sound glass" id="soundBtn" aria-label="Turn sound on" data-cursor="PLAY">
+          <span class="sound__bars"><i></i><i></i><i></i><i></i></span><span class="sound__txt">Sound</span>
+        </button>
+        <div class="scrollcue" id="scrollCue"><span>SCROLL</span><i></i></div>
+      </div>
+    </section>
+
+    <!-- 2. CONCEPT / CREATE / PRODUCE -->
+    <section class="services" id="services" data-section="Create">
+      <div class="services__pin">
+        <div class="corner corner--tl"></div><div class="corner corner--tr"></div>
+        <div class="corner corner--bl"></div><div class="corner corner--br"></div>
+        <ul class="services__words" id="svcWords"></ul>
+        <div class="services__art" id="svcArt">
+          <div class="halo halo--svc"></div>
+        </div>
+        <div class="clapper" id="clapper" aria-hidden="true">
+          <div class="clapper__arm"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="clapper__body">
+            <div class="clapper__stripes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="clapper__grid">
+              <div><small>SCENE</small><b>01</b></div>
+              <div><small>SHOT</small><b id="clapShot">01</b></div>
+              <div><small>TAKE</small><b id="clapTake">01</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="services__chips" id="svcChips"></div>
+      </div>
+    </section>
+
+    <div class="divider divider--ribbon" aria-hidden="true">
+      <svg viewBox="0 0 1600 300" preserveAspectRatio="none"><path class="ribbon-path" d="M-50,220 C300,40 520,300 820,150 S1350,20 1650,120"/><path class="ribbon-path ribbon-path--thin" d="M-50,250 C320,90 560,320 860,180 S1380,60 1650,160"/></svg>
+    </div>
+
+    <!-- 3. WORK -->
+    <section class="work" id="work" data-section="Work">
+      <div class="work__head">
+        <h2 class="display" data-reveal id="workTitle"></h2>
+        <div class="filters glass" id="filters" role="tablist" aria-label="Filter work"></div>
+      </div>
+      <div class="work__grid" id="workGrid"></div>
+    </section>
+
+    <!-- 4. FILM STRIP -->
+    <section class="strip" id="process" data-section="Process">
+      <div class="strip__pin">
+        <p class="label strip__label" id="stripLabel"></p>
+        <div class="strip__stage">
+          <div class="strip__film" id="stripFilm"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider divider--pixels" aria-hidden="true"><canvas class="pixel-wall"></canvas></div>
+
+    <!-- 5. ACADEMY -->
+    <section class="academy" id="academy" data-section="Academy">
+      <div class="academy__bg" aria-hidden="true">
+        <div class="halo halo--academy"></div>
+        <img id="academyStatue" alt="">
+        <div class="crt crt--1"><span></span></div><div class="crt crt--2"><span></span></div><div class="crt crt--3"><span></span></div>
+      </div>
+      <div class="academy__head">
+        <h2 class="display" data-reveal id="academyTitle"></h2>
+        <p class="sub" data-reveal id="academySub"></p>
+      </div>
+      <div class="courses" id="courses"></div>
+      <a class="follow glass" id="followStrip" target="_blank" rel="noopener" data-cursor="INSTAGRAM"></a>
+    </section>
+
+    <!-- 6. ABOUT -->
+    <section class="about" id="about" data-section="About">
+      <div class="about__portrait">
+        <img id="aboutPortrait" alt="Arun Joseph Sabu">
+        <svg class="about__ring" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="190" id="aboutRing"/></svg>
+        <div class="about__flicker"></div>
+      </div>
+      <div class="about__text">
+        <h2 class="display display--md" data-reveal id="aboutName"></h2>
+        <p class="sub" data-reveal id="aboutLine"></p>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT -->
+    <section class="contact" id="contact" data-section="Contact">
+      <div class="contact__blob" id="blobWrap">
+        <svg class="blob" id="blobSvg" viewBox="0 0 600 600" aria-hidden="true">
+          <defs>
+            <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="22" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -12" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>
+            <radialGradient id="blobGrad" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FDFF9A"/><stop offset=".35" stop-color="#F2FB12"/><stop offset="1" stop-color="#9FB800"/></radialGradient>
+          </defs>
+          <g filter="url(#goo)" fill="url(#blobGrad)">
+            <circle id="b1" cx="300" cy="300" r="150"/><circle id="b2" cx="300" cy="300" r="95"/><circle id="b3" cx="300" cy="300" r="70"/>
+          </g>
+        </svg>
+        <a class="contact__cta magnetic" id="blobCta" target="_blank" rel="noopener" data-cursor="WHATSAPP"><span id="contactTitle"></span></a>
+      </div>
+      <div class="contact__cards" id="contactCards"></div>
+    </section>
+
+    <footer class="footer">
+      <img id="footLogo" alt="AJS AI School logo" class="footer__logo">
+      <p id="footCopy"></p>
+      <div class="footer__icons" id="footIcons"></div>
+      <button class="pill glass" id="toTop" data-cursor="TOP">Back to top ↑</button>
+    </footer>
+  </main>
+
+  <!-- lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox__media" id="lbMedia"></div>
+    <div class="lightbox__info glass">
+      <div><p class="label" id="lbCat"></p><h3 id="lbTitle"></h3><p class="lb-client" id="lbClient"></p></div>
+      <div class="lightbox__nav">
+        <button class="icon-btn" id="lbPrev" aria-label="Previous">←</button>
+        <button class="icon-btn" id="lbNext" aria-label="Next">→</button>
+        <button class="icon-btn" id="lbClose" aria-label="Close">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
+  <script src="js/vendor/three.min.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/pixels.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
